@@ -36,6 +36,9 @@ namespace gatoo19
                 cells[i].Text = "";
                 cells[i].Enabled = true;
                 cells[i].BackColor = System.Drawing.Color.White;
+                // Restaurar estilo de fuente a normal (por si quedó en negrita)
+                cells[i].Font = new System.Drawing.Font(cells[i].Font, System.Drawing.FontStyle.Regular);
+                cells[i].ForeColor = System.Drawing.Color.Black;
             }
             currentPlayer = 'X';
             gameOver = false;
@@ -151,12 +154,26 @@ namespace gatoo19
                 new int[]{0,4,8},
                 new int[]{2,4,6},
             };
+
+            // Primero restaurar colores por seguridad
+            for (int i = 0; i < 9; i++)
+            {
+                cells[i].BackColor = System.Drawing.Color.White;
+                cells[i].Font = new System.Drawing.Font(cells[i].Font, System.Drawing.FontStyle.Regular);
+            }
+
             foreach (var line in lines)
             {
                 char a = board[line[0]];
                 if (a != ' ' && a == board[line[1]] && a == board[line[2]])
                 {
-                    foreach (var idx in line) cells[idx].BackColor = System.Drawing.Color.LightGreen;
+                    // Resaltar solo las 3 celdas del ganador
+                    foreach (var idx in line)
+                    {
+                        cells[idx].BackColor = System.Drawing.Color.LightGreen;
+                        cells[idx].Font = new System.Drawing.Font(cells[idx].Font, System.Drawing.FontStyle.Bold);
+                        cells[idx].ForeColor = System.Drawing.Color.Black;
+                    }
                     break;
                 }
             }
